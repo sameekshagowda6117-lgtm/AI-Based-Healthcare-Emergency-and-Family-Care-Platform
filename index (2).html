@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CareConnect | Family Healthcare</title>
+<style>
+:root{--navy:#173b66;--blue:#2869b2;--pale:#edf5ff;--ink:#1d2b3a;--muted:#68788a;--white:#fff;--line:#e2eaf2;--green:#16845b;--red:#c43d45}
+*{box-sizing:border-box}body{margin:0;font-family:Arial, sans-serif;background:#f5f8fc;color:var(--ink)}
+header{background:linear-gradient(115deg,#173b66,#2869b2);color:white;padding:24px 5%;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+header h1{font-size:25px;margin:0 0 6px}header p{margin:0;color:#dceaff;font-size:14px}
+.container{max-width:1150px;margin:25px auto;padding:0 18px}
+.notice{background:#fff7e6;border:1px solid #f2d69a;color:#765315;padding:13px 16px;border-radius:12px;margin-bottom:20px;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.card{background:white;border:1px solid var(--line);border-radius:15px;padding:20px;box-shadow:0 5px 18px #1c3d6410}
+.card h2{font-size:18px;margin:0 0 15px;color:var(--navy)}
+.actions{display:flex;gap:10px;flex-wrap:wrap}
+button,.button{border:0;border-radius:9px;padding:10px 14px;background:var(--blue);color:white;font-weight:600;cursor:pointer}
+button.secondary{background:var(--pale);color:var(--navy)}button.danger{background:var(--red)}
+input,select,textarea{width:100%;padding:11px;border:1px solid #ccd8e5;border-radius:8px;margin:6px 0 12px;font:inherit;background:white}
+label{font-size:13px;font-weight:600;color:#42556b}
+form{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+form .full{grid-column:1/-1}
+.item{padding:12px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;align-items:center}
+.item:last-child{border:0}.small{font-size:13px;color:var(--muted);margin-top:4px}
+.empty{color:var(--muted);font-size:14px;padding:8px 0}
+.stat{font-size:28px;font-weight:700;color:var(--blue)}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:25px}
+#assistantReply{background:var(--pale);padding:12px;border-radius:9px;min-height:44px;font-size:14px;line-height:1.5}
+@media(max-width:700px){.grid{grid-template-columns:1fr}form{grid-template-columns:1fr}form .full{grid-column:auto}header h1{font-size:21px}}
+</style>
+</head>
+<body>
+<header>
+  <div><h1>CareConnect</h1><p>AI-Based Healthcare Emergency and Family Care Platform</p></div>
+  <div><strong>Family Care Dashboard</strong></div>
+</header>
+<main class="container">
+  <div class="notice"><strong>Safety notice:</strong> This is a student prototype for organising care information. It does not diagnose, treat, or replace medical professionals or emergency services. In India, call <strong>112</strong> for urgent emergency assistance when appropriate. Do not delay seeking help to use this website.</div>
+
+  <section class="grid">
+    <article class="card">
+      <h2>Emergency access</h2>
+      <div class="stat">112</div>
+      <p class="small">India's emergency assistance number. Use your phone to call in an urgent situation.</p>
+      <div class="actions"><a class="button" href="tel:112" style="text-decoration:none">Call 112</a><button class="secondary" onclick="showContacts()">View saved contacts</button></div>
+    </article>
+    <article class="card">
+      <h2>Care overview</h2>
+      <div class="actions">
+        <div style="flex:1"><div class="stat" id="familyCount">0</div><div class="small">Family profiles</div></div>
+        <div style="flex:1"><div class="stat" id="reminderCount">0</div><div class="small">Reminders</div></div>
+        <div style="flex:1"><div class="stat" id="contactCount">0</div><div class="small">Contacts</div></div>
+      </div>
+    </article>
+
+    <article class="card">
+      <h2>Emergency contacts</h2>
+      <form id="contactForm">
+        <div><label for="contactName">Name</label><input id="contactName" required placeholder="Contact name"></div>
+        <div><label for="contactPhone">Phone number</label><input id="contactPhone" required type="tel" placeholder="Phone number"></div>
+        <div class="full"><label for="contactRelation">Relationship / role</label><input id="contactRelation" placeholder="Example: Parent, doctor"></div>
+        <div class="full"><button type="submit">Add contact</button></div>
+      </form>
+      <div id="contactsList" class="empty">No contacts added yet.</div>
+    </article>
+
+    <article class="card">
+      <h2>Family care profiles</h2>
+      <form id="familyForm">
+        <div><label for="memberName">Family member name</label><input id="memberName" required placeholder="Name"></div>
+        <div><label for="memberAge">Age (optional)</label><input id="memberAge" type="number" min="0" placeholder="Age"></div>
+        <div class="full"><label for="memberNote">Care notes (optional)</label><textarea id="memberNote" rows="2" placeholder="Non-sensitive care notes"></textarea></div>
+        <div class="full"><button type="submit">Add family profile</button></div>
+      </form>
+      <div id="familyList" class="empty">No family profiles added yet.</div>
+    </article>
+
+    <article class="card">
+      <h2>Medicine and appointment reminders</h2>
+      <form id="reminderForm">
+        <div><label for="reminderTitle">Reminder</label><input id="reminderTitle" required placeholder="Example: Appointment"></div>
+        <div><label for="reminderDate">Date and time</label><input id="reminderDate" type="datetime-local" required></div>
+        <div class="full"><label for="reminderType">Type</label><select id="reminderType"><option>Medicine</option><option>Appointment</option><option>Routine care</option></select></div>
+        <div class="full"><button type="submit">Add reminder</button></div>
+      </form>
+      <div id="remindersList" class="empty">No reminders added yet.</div>
+    </article>
+
+    <article class="card">
+      <h2>AI care organiser (demo)</h2>
+      <p class="small">Enter a care task or question. This demo organises the text using simple browser logic; it is not a medical AI and does not provide medical advice.</p>
+      <label for="aiInput">Your message</label>
+      <textarea id="aiInput" rows="3" placeholder="Example: Remind me to prepare for a clinic appointment tomorrow."></textarea>
+      <button onclick="organiseText()">Organise my information</button>
+      <div id="assistantReply" style="margin-top:12px">Your organised summary will appear here.</div>
+    </article>
+
+    <article class="card">
+      <h2>Healthcare service information</h2>
+      <p>For nearby hospitals, clinics or pharmacies, use a trusted directory or contact local health authorities to verify current details.</p>
+      <p class="small">This prototype does not automatically locate services or verify live opening hours.</p>
+      <a href="https://www.google.com/maps/search/hospitals+near+me" target="_blank" rel="noopener" class="button" style="display:inline-block;text-decoration:none">Find hospitals nearby</a>
+    </article>
+  </section>
+</main>
+<footer>CareConnect Student Project Prototype · Use dummy information during testing · Do not enter sensitive medical data</footer>
+<script>
+const read = key => JSON.parse(localStorage.getItem(key) || "[]");
+const save = (key, data) => localStorage.setItem(key, JSON.stringify(data));
+let contacts = read("care_contacts"), family = read("care_family"), reminders = read("care_reminders");
+
+function escapeHTML(value){return String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function render(){
+  document.getElementById("familyCount").textContent=family.length;
+  document.getElementById("reminderCount").textContent=reminders.length;
+  document.getElementById("contactCount").textContent=contacts.length;
+  document.getElementById("contactsList").innerHTML=contacts.length?contacts.map((x,i)=>`<div class="item"><div><strong>${escapeHTML(x.name)}</strong><div class="small">${escapeHTML(x.relation)} · ${escapeHTML(x.phone)}</div></div><button class="danger" onclick="removeItem('contacts',${i})">Delete</button></div>`).join(""):'<div class="empty">No contacts added yet.</div>';
+  document.getElementById("familyList").innerHTML=family.length?family.map((x,i)=>`<div class="item"><div><strong>${escapeHTML(x.name)}</strong><div class="small">${x.age?escapeHTML(x.age)+' years · ':''}${escapeHTML(x.note||'No care notes')}</div></div><button class="danger" onclick="removeItem('family',${i})">Delete</button></div>`).join(""):'<div class="empty">No family profiles added yet.</div>';
+  document.getElementById("remindersList").innerHTML=reminders.length?reminders.map((x,i)=>`<div class="item"><div><strong>${escapeHTML(x.title)}</strong><div class="small">${escapeHTML(x.type)} · ${escapeHTML(new Date(x.date).toLocaleString())}</div></div><button class="danger" onclick="removeItem('reminders',${i})">Delete</button></div>`).join(""):'<div class="empty">No reminders added yet.</div>';
+}
+function removeItem(type,index){
+  if(type==="contacts"){contacts.splice(index,1);save("care_contacts",contacts)}
+  if(type==="family"){family.splice(index,1);save("care_family",family)}
+  if(type==="reminders"){reminders.splice(index,1);save("care_reminders",reminders)}
+  render();
+}
+document.getElementById("contactForm").addEventListener("submit",e=>{e.preventDefault();contacts.push({name:contactName.value.trim(),phone:contactPhone.value.trim(),relation:contactRelation.value.trim()});save("care_contacts",contacts);e.target.reset();render();});
+document.getElementById("familyForm").addEventListener("submit",e=>{e.preventDefault();family.push({name:memberName.value.trim(),age:memberAge.value,note:memberNote.value.trim()});save("care_family",family);e.target.reset();render();});
+document.getElementById("reminderForm").addEventListener("submit",e=>{e.preventDefault();reminders.push({title:reminderTitle.value.trim(),date:reminderDate.value,type:reminderType.value});save("care_reminders",reminders);e.target.reset();render();});
+function organiseText(){
+  const value=document.getElementById("aiInput").value.trim(), out=document.getElementById("assistantReply");
+  if(!value){out.textContent="Please enter a care task or message first.";return;}
+  out.innerHTML="<strong>Organised note:</strong><br>"+escapeHTML(value)+"<br><br><strong>Suggested next step:</strong> Check the details, add a reminder if needed, and contact a qualified healthcare professional for medical concerns. This demo cannot assess symptoms or emergencies.";
+}
+function showContacts(){document.getElementById("contactsList").scrollIntoView({behavior:"smooth",block:"center"});}
+render();
+</script>
+</body>
+</html>
